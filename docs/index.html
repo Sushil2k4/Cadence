@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b0f">
+<meta name="description" content="Cadence is an offline desktop focus timer and generative audio workstation for Windows and macOS. Three priorities, procedural sound, no account.">
+<title>Cadence — Offline focus timer &amp; generative sound studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2032%22%20class%3D%22mark%22%20fill%3D%22none%22%20stroke%3D%22%237c9cff%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M3%2018l2-6m4%2012%205-17m0%2021%208-24m0%2021%205-17m4%2012%202-6%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090b0f;--surface:#11151d;--line:1px solid rgba(255,255,255,.07);--text:#f4f6ff;--secondary:#abb3c6;--blue:#7c9cff;--green:#34d399;--violet:#bb9bff;--accent:var(--blue);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Arial,sans-serif;scroll-behavior:smooth;scroll-padding-top:100px}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .18s,background .18s,border-color .18s,box-shadow .18s,transform .18s}
+button{appearance:none;font:inherit;background:transparent;padding:0;border:0}
+a:hover,button:hover{color:white}
+button:active,.button:active{transform:translateY(1px)}
+:focus-visible{outline:2px solid #a7bdff;outline-offset:4px}
+::selection{background:#415eaf;color:white}
+svg{display:block;flex-shrink:0}
+.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mark{width:32px;color:#85a2ff}
+.shell{width:min(90%,1100px);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;border-bottom:var(--line);background:#090b0fd9;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+nav,.links,.actions,.brand,.button,.github,.alternates,.audition,.sources,.audition-title,button,.toolbar,.lights,.switches,.integrity,.modes,.transport,.row,h3,.master,.eyebrow,.downloads a,.downloads a span,footer,footer div{display:flex;align-items:center}
+nav,.row,footer,.downloads a{justify-content:space-between}
+nav.shell{width:min(89%,1216px);height:74px;position:relative}
+.brand{font-size:22px;letter-spacing:-.85px;gap:10px;font-weight:650}
+.actions,.links{gap:28px;color:#c0c5d2;font-weight:500;font-size:14px}
+.links{position:absolute;left:50%;transform:translateX(-50%);gap:38px}
+.github{gap:8px}
+.github .icon{width:20px;height:20px}
+.button,button{justify-content:center;gap:9px;white-space:nowrap}
+.button{font-weight:600;letter-spacing:-.25px;border-radius:11px;line-height:1.2}
+.small{padding:11px 17px;color:#11131b;background:#edf1ff;box-shadow:0 1px 2px #0003,inset 0 1px #fff}
+.small:hover{background:white;color:#11131b;box-shadow:0 0 24px #819cff26}
+.small .icon{width:16px;height:16px;stroke-width:2.1}
+main{isolation:isolate;overflow:clip;background:radial-gradient(ellipse 70% 520px at 50% 260px,#3648821c,transparent 88%),radial-gradient(ellipse 53% 420px at 50% 90%,#33498a16,transparent)}
+.hero{text-align:center;position:relative;padding:clamp(53px,7vh,88px) 0 48px}
+#sky{position:absolute;inset:0;width:100%;height:calc(100% + 160px);pointer-events:none;z-index:-1}
+.intro{width:min(92%,940px);margin:auto}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Display","Segoe UI",Arial,sans-serif;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(58px,6.15vw,94px);letter-spacing:-.052em;line-height:1.04;padding-bottom:.09em}
+h1 span{color:#97adff;background:linear-gradient(105deg,#c6d6ff -8%,#829fff 45%,#a399ff 105%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.intro p{font-size:clamp(17px,1.4vw,20px);line-height:1.58;color:#b2b9cc;letter-spacing:-.27px;max-width:36em;margin:17px auto 29px;text-wrap:balance}
+.primary{font-size:16px;min-height:54px;padding:0 24px;gap:12px;width:fit-content;margin:auto;color:#0a1021;background:linear-gradient(#9ab4ff,#7c9cff);box-shadow:inset 0 1px 1px #e1e9ff99,0 0 0 4px #7c9cff0d,0 5px 25px #547dff33,0 0 56px #5678ff1f}
+.primary .icon{width:21px;height:21px}
+.primary:hover{color:#060a14;box-shadow:0 0 0 4px #7c9cff17,0 5px 38px #547dff55;background:linear-gradient(#abc0ff,#8facff)}
+.alternates{justify-content:center;gap:0;font-size:13px;color:#acb6cf;margin-top:15px;flex-wrap:wrap}
+.alternates a{padding:2px 10px}
+.alternates a+a:before{content:"";display:inline-block;width:3px;height:3px;vertical-align:middle;border-radius:50%;background:#606881;margin:0 17px 2px -7px}
+.audition{margin:36px auto 0;padding:9px 10px 9px 20px;width:fit-content;max-width:95%;border-radius:40px;gap:18px;border:1px solid #c1d0ff22;background:linear-gradient(115deg,#202639a1,#111521c9);box-shadow:inset 0 1px #ffffff07,0 12px 44px #0407126e;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.audition-title{gap:10px;color:#e4e8f5;font-size:14px;font-weight:500;letter-spacing:-.1px}
+#signal{width:48px;height:26px}
+.audition-title:after{content:"";height:23px;width:1px;background:#ffffff1c;margin-left:9px}
+.sources{gap:7px}
+.sources button{border:1px solid #ffffff0e;border-radius:30px;font-size:13px;color:#c6cddd;background:#ffffff06;padding:8px 14px;gap:8px;font-weight:500}
+[data-sound=rain],[data-track=rain],.blue{--tint:#85b7ff}
+[data-sound=drone],[data-track=drone],.violet{--tint:#bf9bff}
+[data-sound=brown],[data-track=brown]{--tint:#edb384}
+.green{--tint:var(--green)}
+[data-sound] .icon,[data-track]{color:var(--tint)}
+[data-sound]:hover{background:#ffffff0e;border-color:#ffffff22}
+button[data-sound][aria-pressed=true]{color:white;background:color-mix(in srgb,var(--tint) 14%,#10141e);border-color:color-mix(in srgb,var(--tint) 50%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--tint) 13%,transparent)}
+#notice{color:#ffc9af;font-size:14px;position:absolute;left:5%;right:5%;bottom:13px}
+#experience{max-width:1056px;position:relative}
+#experience:before{content:"";position:absolute;inset:-55px -5% 12%;z-index:-1;background:radial-gradient(ellipse at 50% 20%,#627fee34,transparent 73%);filter:blur(32px)}
+.rim{border-radius:26px;padding:7px;background:linear-gradient(130deg,#879bce26,#7c9cff0a 45%,#8574cd14);border:1px solid #a0b4ff2e;box-shadow:0 40px 90px -28px #000b,inset 0 1px #d1dcff1a}
+.window{background:#0a0d13;border:1px solid #c5d3ff26;border-radius:20px;overflow:hidden;box-shadow:0 5px 18px #0005;font-size:13px}
+.toolbar{background:linear-gradient(#161b25,#12161f);border-bottom:var(--line);height:63px;padding:0 24px;gap:24px}
+.lights{gap:7px}
+.lights i{width:10px;height:10px;border-radius:50%;background:#f37875}
+.lights i+i{background:#edbb59}.lights i:last-child{background:#55c990}
+.toolbar .brand{font-size:17px;gap:7px;letter-spacing:-.55px}
+.toolbar .mark{width:24px}
+.switches{height:100%;gap:22px;margin-left:12px}
+.switches button{position:relative;height:100%;color:#9faabe;gap:7px;padding:0 4px;font-weight:500}
+.switches button:hover{color:#eff2ff}
+.switches .icon,.row .icon{width:17px;height:17px}
+.switches button[aria-pressed=true]{color:#93aeff}
+.switches button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--blue);box-shadow:0 -2px 12px #7c9cff7a}
+.integrity{margin-left:auto;color:#53dfb1;font-size:12px;gap:6px;border-radius:50px;background:#34d3990c;border:1px solid #34d3992b;padding:5px 10px}
+.integrity .icon{width:15px;height:15px}
+.workspace{display:grid;grid-template-columns:1.48fr 1fr;gap:18px;padding:22px;min-height:522px}
+.pane,.downloads article,#guide{border:var(--line);background:var(--surface);border-radius:16px;box-shadow:inset 0 1px #ffffff03;padding:21px;min-width:0}
+.right{display:grid;gap:16px;grid-template-rows:1.1fr 1fr}
+.timer{background:radial-gradient(ellipse,#24335666,transparent 72%),radial-gradient(#8196ca17 .8px,transparent .9px) 0 0/15px 15px,#10141d;display:flex;align-items:center;flex-direction:column;justify-content:space-between;gap:14px}
+.modes{padding:4px;gap:2px;background:#0a0e16;border:var(--line);border-radius:11px;width:fit-content}
+.modes button{color:#95a0b8;padding:7px 14px;font-size:12px;border:1px solid transparent;border-radius:8px;font-weight:500}
+.modes button[aria-pressed=true]{color:#f3f5ff;background:#232f4f;border-color:#7c9cff38}
+.modes button:hover{color:white}
+.clockface{display:grid;place-items:center;position:relative;width:min(90%,318px);aspect-ratio:1;container-type:inline-size}
+.dial{position:absolute;inset:0;width:100%;fill:none}
+#arc{stroke:var(--accent);filter:drop-shadow(0 0 5px var(--accent))}
+#knob{fill:white;stroke:var(--accent);stroke-width:2.5}
+.time{position:relative;text-align:center;color:#a3aec7;font-size:4cqw}
+#clock{font-size:24.5cqw;color:#f3f6ff;display:block;font-weight:500;letter-spacing:-.035em;line-height:1.35}
+#phase,.eyebrow{color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:3.55cqw}
+#dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+#dots i{width:6px;height:6px;background:#364158;border-radius:50%}
+#dots i:first-child{background:var(--accent);box-shadow:0 0 7px var(--accent)}
+.transport{gap:16px}
+.transport button{width:41px;height:41px;background:#1a202e;border:var(--line);border-radius:40px;color:#bac6da}
+.transport button:hover{filter:brightness(1.2)}
+#start{background:var(--accent);color:#0b1428;width:142px;height:44px;font-weight:650;font-size:14px;box-shadow:inset 0 1px #fff4,0 4px 20px #6086ff27}
+.row{gap:12px}
+h3{font-size:16px;font-weight:600;letter-spacing:-.35px;gap:9px}
+h3 .icon{color:var(--blue)}
+.counter{background:#ffffff06;border:var(--line);color:#aab6d1;border-radius:20px;padding:2px 8px;font-size:11px}
+.tasks{margin-top:14px;display:grid;gap:8px}
+.tasks button{padding:13px 12px;background:#151a25;border:var(--line);border-radius:10px;justify-content:flex-start;text-align:left;color:#e3e8f5}
+.tasks button span{height:16px;width:16px;border:1px solid #53617a;border-radius:5px;display:grid;place-items:center}
+.tasks button .icon{width:12px;height:12px;visibility:hidden;stroke-width:3}
+.tasks button:first-child{background:#7c9cff0d;border-color:#7c9cff50}
+.tasks button:hover{border-color:#7c9cff90}
+.tasks button[aria-pressed=true]{color:#8793aa;text-decoration:line-through}
+.tasks button[aria-pressed=true] span{color:#08131d;background:var(--green);border-color:var(--green)}
+.tasks button[aria-pressed=true] .icon{visibility:visible}
+.tasks small{margin-left:auto;color:var(--tint);background:color-mix(in srgb,var(--tint) 10%,transparent);padding:2px 7px;border-radius:6px;font-size:11px}
+#open-studio{color:#95afff;font-size:12px;gap:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 21px}
+.tiles button,.channel button{background:#191f2b;border:var(--line);border-radius:10px;flex-direction:column;font-size:12px;color:#ccd4e6;padding:16px 3px}
+.tiles .icon,.channel .icon{width:24px;height:24px}
+.master{gap:14px;color:#a8b4cc}
+.master output{min-width:34px;text-align:right}
+input[type=range]{width:100%;min-width:30px;height:20px;margin:0;accent-color:var(--blue);cursor:pointer}
+.channel{display:grid;grid-template-columns:96px 1fr;gap:0 20px;padding:18px 0;border-bottom:var(--line)}
+.channel button{grid-row:span 2}
+.channel label{display:flex;align-items:center;gap:16px;color:var(--secondary)}
+.channel label span{min-width:48px}
+#mixer{margin-bottom:18px}
+.radar-pane,.categories{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#radar{position:relative;display:grid;place-items:center;width:min(100%,306px);aspect-ratio:1;margin:auto;border-radius:50%;border:var(--line);background:repeating-radial-gradient(circle,#617cc52e 0 1px,transparent 1px 17%),radial-gradient(circle,#243454,#0a0e16)}
+#radar i{position:absolute;transform:translate(-50%,-50%);background:#171e30;border:1px solid currentColor;box-shadow:0 0 18px #7292ff44;padding:9px;border-radius:50%}
+#radar span .icon{width:30px;height:30px}
+.radar-pane p{color:var(--secondary);text-align:center}
+.metrics,.chart{display:flex;justify-content:space-around;gap:8px;text-align:center;color:var(--secondary)}
+.metrics{margin:36px auto}
+.metrics strong,.donut strong{display:block;color:var(--text);font-size:25px;font-weight:600;margin-top:5px}
+.chart{height:248px;background:repeating-linear-gradient(#ffffff0d 0 1px,transparent 1px 25%)}
+.chart div{display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:8px;flex:1}
+.chart i{width:60%;border-radius:6px;background:linear-gradient(#90acff,#506ac1)}
+.donut{width:min(90%,228px);aspect-ratio:1;margin:auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,var(--surface) 78%,transparent 79%),conic-gradient(var(--blue) 50%,var(--violet) 50% 80%,var(--green) 80%);color:var(--secondary)}
+.categories p{color:var(--tint);padding:6px 0;border-top:var(--line)}
+.categories b{float:right}
+.section{padding:118px 0}
+#features{border-bottom:var(--line)}
+.eyebrow{justify-content:center;font-size:12px;gap:10px}
+h2{font-size:clamp(34px,4vw,54px);letter-spacing:-.05em;line-height:1.12;margin:18px 0 56px;text-align:center}
+.pillars,.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+article> .icon{width:28px;height:28px;color:var(--blue);margin-bottom:22px}
+.pillars article:nth-child(2) .icon{color:var(--violet)}
+.pillars article:nth-child(3) .icon{color:var(--green)}
+article h3,#guide h3{font-size:21px;letter-spacing:-.6px}
+article p,aside p{font-size:15px;color:var(--secondary);line-height:1.72;margin-top:10px}
+#install{max-width:950px}
+.downloads{grid-template-columns:1fr 1fr;gap:20px}
+.downloads article,#guide{padding:30px;border-radius:18px}
+.downloads h3 .icon{width:24px;height:24px;color:white}
+.downloads p{font-size:14px;margin-bottom:23px}
+.downloads a{padding:14px 16px;background:#1a202e;border-radius:10px;font-weight:500;font-size:15px;margin-top:9px;border:var(--line)}
+.downloads a span{gap:14px;color:var(--secondary);font-size:13px}
+.downloads a.recommended{border-color:#7c9cff80;background:#7c9cff1c;color:#bcd0ff}
+.downloads a:hover{border-color:#7c9cff;background:#7c9cff29}
+#guide{margin-top:20px}
+#guide .modes button{font-size:14px}
+ol{list-style:none;padding:0;counter-reset:step;display:grid;gap:16px;font-size:15px;color:#c3cadd;margin:24px 0}
+li{position:relative;padding-left:40px}
+li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:-1px;color:#afc4ff;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#7c9cff13;font-weight:600;font-size:13px}
+aside{display:flex;gap:12px;padding:17px 20px;background:#0b0f17;border:var(--line);border-radius:12px}
+aside p{font-size:14px;margin:0}
+aside>.icon{color:var(--blue);margin-top:3px}
+aside a{color:#a7bbff;display:inline-flex;align-items:center;gap:4px}
+aside a .icon{width:14px;height:14px}
+b{color:#e4e9f8;font-weight:600}
+footer{padding:32px 0 45px;border-top:var(--line);color:var(--secondary);gap:20px;font-size:14px}
+footer div{gap:24px}
+footer div:first-child{gap:11px}
+footer .mark{width:24px}
+@media(max-width:980px){
+.links{gap:20px}
+.actions{gap:16px}
+.github span{display:none}
+.workspace{grid-template-columns:1.22fr 1fr;gap:12px;padding:14px;min-height:480px}
+.pane{padding:16px}
+.modes button{padding:7px 10px}
+.window{font-size:12px}
+.toolbar{gap:18px;padding:0 18px}
+.switches{gap:12px;margin-left:4px}
+.pillars{gap:26px}
+.tiles{gap:6px}
+.tasks button{padding-inline:8px}
+.pillars article h3{font-size:19px}
+}
+@media(max-width:810px){
+nav.shell{width:94%}
+#experience{width:96%}
+.toolbar .lights{display:none}
+.pane{padding:14px}
+.workspace{grid-template-columns:1.15fr 1fr}
+.modes button{font-size:11px;padding:7px}
+.rim{padding:4px}
+.pillars,.downloads{gap:16px}
+.downloads article,#guide{padding:22px}
+.audition{margin-top:34px;padding:8px 9px 8px 14px;gap:10px}
+.sources button{padding:8px 10px;font-size:12px}
+#signal{width:35px}
+.audition-title{font-size:13px}
+.eyebrow{font-size:11px}
+}
+@media(max-width:720px){
+nav.shell{height:63px;width:92%}
+nav .brand{font-size:19px;gap:6px}
+.mark{width:26px}
+.links{position:static;transform:none;font-size:12px;gap:14px}
+.actions{gap:12px}
+.small{font-size:13px;padding:10px 12px}
+.hero{padding:64px 0 42px}
+h1{font-size:clamp(36px,9.6vw,60px);letter-spacing:-.055em}
+.intro p{max-width:27em;font-size:16px;line-height:1.55}
+.audition{flex-direction:column;gap:10px;border-radius:22px;padding:10px 12px 13px}
+.audition-title:after{display:none}
+#experience{max-width:530px;width:94%}
+.workspace{grid-template-columns:1fr;min-height:0}
+.toolbar{justify-content:center;gap:10px;height:auto;padding:14px 14px 0;flex-wrap:wrap}
+.toolbar .brand{font-size:15px}
+.toolbar .mark{width:21px}
+.integrity{font-size:11px;padding:3px 7px}
+.switches{order:3;width:100%;justify-content:space-around;margin:0;height:42px}
+.switches button{font-size:12px;gap:5px;padding:0 2px}
+.timer{padding:18px 8px}
+.clockface{width:min(90%,276px)}
+.right{gap:12px}
+.right .pane{padding:18px}
+.tasks button{font-size:13px}
+.pillars,.downloads{grid-template-columns:1fr}
+.pillars{gap:36px}
+.pillars article> .icon{margin-bottom:12px}
+.section{padding:76px 0}
+h2{margin-bottom:40px}
+footer{flex-wrap:wrap;justify-content:center}
+#guide .row{flex-wrap:wrap}
+}
+@media(max-width:590px){
+.links{display:none}
+nav.shell{width:89%}
+.primary{min-height:50px;font-size:15px}
+.alternates{font-size:12px;row-gap:5px}
+.alternates a{padding:2px 7px}
+.alternates a+a:before{margin:0 10px 2px -4px}
+.audition{width:fit-content}
+.hero{padding-top:58px}
+.intro p{max-width:23em}
+.sources button{padding:8px 9px;gap:5px}
+.sources .icon{width:16px;height:16px}
+.section{width:88%}
+#guide,.downloads article{padding:18px}
+aside{padding:14px}
+aside .icon{display:none}
+.metrics strong{font-size:19px}
+.metrics{font-size:11px}
+}
+@media(max-width:410px){
+.intro{width:96%}
+.intro p{width:92%;font-size:15px}
+.audition{padding-inline:7px}
+.sources{gap:4px}
+.sources button{font-size:11px;padding:7px}
+.modes button{padding:6px 5px;font-size:10px}
+.workspace{padding:9px}
+.switches{gap:4px}
+.switches .icon{width:14px;height:14px}
+.switches button,.tasks button{font-size:11px}
+.right .pane{padding:12px}
+.tiles button{font-size:11px}
+#open-studio{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+#radar i.active{background:color-mix(in srgb,var(--tint) 24%,#171e30);box-shadow:0 0 24px color-mix(in srgb,var(--tint) 35%,transparent)}
+#install article{scroll-margin-top:15px}
+.tiles button:hover,.channel button:hover{border-color:var(--tint)}
+@media(max-width:1050px){.intro p{max-width:31em}}
+@media(max-width:590px){.intro p{max-width:23em}}
+@media(max-width:350px){.tasks small{display:none}h1{font-size:32px}.small{padding:9px}.actions{gap:10px}.transport{gap:10px}}
+.menu{display:none}
+#install,#features{scroll-margin-top:-75px}
+input[type=range]{appearance:none;background:linear-gradient(to right,#8faaff var(--pct,45%),#303748 var(--pct,45%)) center/100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#e2eaff;box-shadow:0 1px 4px #070a12}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;background:#e2eaff;border:0;border-radius:50%}
+@media(max-width:590px){
+.menu{display:flex;width:26px;height:36px}
+.links.open{display:flex;position:absolute;top:100%;left:0;right:0;background:#121621;border:var(--line);border-radius:12px;box-shadow:0 10px 36px #0009;justify-content:space-evenly;gap:4px;font-size:14px}
+.links a{padding:15px 5px}
+#install,#features{scroll-margin-top:-48px}
+}
+@media(max-width:350px){.github{display:none}.primary{padding:0 12px;font-size:14px}}
+
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol viewBox="0 0 24 24" id="i-focus"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-studio"><path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-analytics"><path d="M4 20v-7m5 7V4m6 16V9m5 11V6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-shield"><path d="M12 2 3.8 5v6Q4 18 12 22q8-4 8.2-11V5zM8.5 12l2.5 2.5 5-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-play"><path d="M6 4q0-2 2-1l13 8q1 1 0 2L8 21q-2 1-2-1z" fill="currentColor" stroke="none"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-reset"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-skip"><path d="M5 5v14l11-7zM19 5v14"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-tasks"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-mixer"><path d="M4 3v7m0 5v6M12 3v12m0 5v1m8-18v3m0 5v10M2 10h4m4 5h4m4-9h4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-arrow"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-brown"><path d="M2 11v2m3-6v10m3-8v6m3-12v18m3-14v10m3-12v14m3-10v6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-rain"><path d="M5 15a4.5 4.5 0 0 1 1.5-8.8A6 6 0 0 1 18 8a3.8 3.8 0 0 1 1 7M9 14l-2 5m6-4-2 6m6-7-2 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-drone"><path d="M2 12c4-14 6 14 10 0s6 14 10 0M2 17c5-7 6 7 10 0s6 7 10 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-beats"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-wind"><path d="M3 8h8a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-volume"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-download"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-windows"><path stroke="none" fill="currentColor" d="M2 3.9 10.3 2.8v8.4H2zM12 2.6 22 1v10.2H12zM2 12.8h8.3v8.4L2 20.1zM12 12.8h10V23l-10-1.6z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-apple"><path stroke="none" fill="currentColor" d="M16.7 1c.1 1.3-.5 2.8-1.3 3.7-.8.9-2.1 1.6-3.3 1.5-.2-1.3.5-2.8 1.2-3.6.9-1 2.2-1.6 3.4-1.6M20.6 8.6a5 5 0 0 0-2.4 4.2 4.9 4.9 0 0 0 3 4.5c-.5 1.5-1.1 2.6-2 3.8-1 1.4-2 2.4-3.5 2-1.1-.3-1.8-.8-3.3-.8-1.6 0-2.3.7-3.5.9-1.5.2-2.7-1.3-3.6-2.6C2.5 16.6 1.6 10.8 4.6 8 6 6.5 8.3 6 10.3 6.8c1.1.4 1.6.8 2.4.6 1.3-.3 2.6-1.3 4.4-1.1 1.4.1 2.7.7 3.5 2.3"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-github"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.69 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.43 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.03 1.13a10.53 10.53 0 0 1 5.52 0c2.1-1.42 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.71.77 1.13 1.76 1.13 2.96 0 4.22-2.58 5.15-5.03 5.42.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-lock"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-list"><path d="m2 6 2 2 4-5m-6 10 2 2 4-5m-6 10 2 2 4-5M12 6h10M12 13h10M12 20h10"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-menu"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</defs></svg>
+<header>
+<nav class="shell" aria-label="Main">
+<a href="#top" class="brand"><svg viewBox="0 0 36 32" class="mark" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" aria-hidden="true"><path d="M3 18l2-6m4 12 5-17m0 21 8-24m0 21 5-17m4 12 2-6"/></svg> Cadence</a>
+<div class="links" id="links"><a href="#experience">Experience</a><a href="#features">Features</a><a href="#install">Install</a></div>
+<div class="actions"><a href="https://github.com/Sushil2k4/Cadence" class="github" aria-label="Cadence on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> <span>GitHub</span></a><a class="button small" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download</a><button class="menu" aria-expanded="false" aria-label="Navigation" aria-controls="links"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+</nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="title">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="intro">
+<h1 id="title">Close the browser.<br><span>Keep the flow.</span></h1>
+<p>A quiet desktop sanctuary for deep work. Procedural rain, <span style="white-space:nowrap">generative lo-fi,</span> and a <span style="white-space:nowrap">3-task daily cap</span>—100% offline, zero accounts, yours forever.</p>
+<a id="primary" class="button primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download Cadence</a>
+<div class="alternates" aria-label="Other download options">
+<a data-file="win" href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-Setup.exe">Windows</a>
+<a data-file="portable" href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-Portable.exe">Portable .exe</a>
+<a data-file="arm" href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-arm64.dmg">Mac · Apple Silicon</a>
+<a data-file="intel" href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-x64.dmg">Mac · Intel</a>
+</div>
+</div>
+<div class="audition" role="group" aria-label="Live sound preview">
+<div class="audition-title"><canvas id="signal" width="124" height="58" aria-hidden="true"></canvas>Preview the silence</div>
+<div class="sources">
+<button data-sound="rain" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-rain"/></svg> Rain</button>
+<button data-sound="brown" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-brown"/></svg> Brown Noise</button>
+<button data-sound="drone" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-drone"/></svg> Warm Drone</button>
+</div>
+</div>
+<p id="notice" role="status"></p>
+</section>
+<section id="experience" class="shell" aria-label="Interactive Cadence demo">
+<div class="rim"><div class="window">
+<div class="toolbar">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+<span class="brand"><svg viewBox="0 0 36 32" class="mark" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" aria-hidden="true"><path d="M3 18l2-6m4 12 5-17m0 21 8-24m0 21 5-17m4 12 2-6"/></svg> Cadence</span>
+<div class="switches" role="group" aria-label="App preview">
+<button aria-pressed="true" data-view="focus"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg> Focus</button>
+<button aria-pressed="false" data-view="studio"><svg class="icon" aria-hidden="true"><use href="#i-studio"/></svg> Sound Studio</button>
+<button aria-pressed="false" data-view="stats"><svg class="icon" aria-hidden="true"><use href="#i-analytics"/></svg> Analytics</button>
+</div>
+<span class="integrity"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Integrity 100%</span>
+</div>
+<div class="workspace" id="focus">
+<div class="pane timer">
+<div class="modes" role="group" aria-label="Session type">
+<button data-mode="focus" aria-pressed="true">Focus</button><button data-mode="short">Short break</button><button data-mode="long">Long break</button><button data-mode="watch">Stopwatch</button>
+</div>
+<div class="clockface">
+<svg viewBox="0 0 320 320" class="dial" aria-hidden="true">
+<circle cx="160" cy="160" r="146" stroke="#293345" stroke-width="4"/>
+<circle id="arc" cx="160" cy="160" r="146" pathLength="1" stroke-dasharray="1" stroke-width="4" stroke-linecap="round" transform="rotate(-90 160 160)"/>
+<g id="ticks"></g><circle id="knob" cx="160" cy="14" r="5"/>
+</svg>
+<div class="time"><span id="phase">Focus session</span><output id="clock" aria-live="off">25:00</output><span id="cycle">Session 1 of 4</span><div id="dots"><i></i><i></i><i></i><i></i></div></div>
+</div>
+<div class="transport">
+<button id="reset" aria-label="Reset timer" title="Reset timer"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button><button id="start"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Start focus</span></button><button id="next" aria-label="Switch phase" title="Switch phase"><svg class="icon" aria-hidden="true"><use href="#i-skip"/></svg></button>
+</div>
+</div>
+<div class="right">
+<section class="pane"><div class="row"><h3><svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg> Today’s tasks</h3><span class="counter" id="count">0 / 3</span></div>
+<div class="tasks">
+<button aria-pressed="false"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Outline project brief<small class="violet">Planning</small></button>
+<button aria-pressed="false"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Design the landing page<small class="blue">Design</small></button>
+<button aria-pressed="false"><span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>Review pull requests<small class="green">Code</small></button>
+</div></section>
+<section class="pane"><div class="row"><h3><svg class="icon" aria-hidden="true"><use href="#i-studio"/></svg> Soundscape</h3><button id="open-studio">Open studio <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+<div class="tiles">
+<button data-sound="brown" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-brown"/></svg> Brown noise</button>
+<button data-sound="rain" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-rain"/></svg> Rain</button>
+<button data-sound="drone" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-drone"/></svg> Drone</button>
+</div>
+<label class="master"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg> <input type="range" value="45" aria-label="Preview volume" data-master><output>45%</output></label>
+</section>
+</div>
+</div>
+<div id="studio" class="workspace" hidden>
+<section class="pane"><div class="row"><h3><svg class="icon" aria-hidden="true"><use href="#i-mixer"/></svg> Sound Studio</h3><span class="counter">Live mixer</span></div>
+<div id="mixer"></div>
+<label class="master"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg> Master <input type="range" value="45" data-master><output>45%</output></label></section>
+<section class="pane radar-pane"><h3><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg> Spatial panning</h3>
+<div id="radar" aria-hidden="true"><span><svg class="icon" aria-hidden="true"><use href="#i-beats"/></svg></span><i data-track="rain"><svg class="icon" aria-hidden="true"><use href="#i-rain"/></svg></i><i data-track="brown"><svg class="icon" aria-hidden="true"><use href="#i-brown"/></svg></i><i data-track="drone"><svg class="icon" aria-hidden="true"><use href="#i-drone"/></svg></i></div>
+<p>Move the pan sliders to place each sound around you. Best with headphones.</p></section>
+</div>
+<div id="stats" class="workspace" hidden>
+<section class="pane report"><div class="row"><h3><svg class="icon" aria-hidden="true"><use href="#i-analytics"/></svg> Focus history</h3><span class="counter">Sample week</span></div>
+<div class="metrics"><span>Focused today<strong>2h 05m</strong></span><span>Daily streak<strong>12 days</strong></span><span>Peak hour<strong>10 AM</strong></span></div>
+<div class="chart" aria-label="Minutes focused by day"></div>
+</section><section class="pane categories"><h3><svg class="icon" aria-hidden="true"><use href="#i-tasks"/></svg> Time by category</h3><div class="donut"><strong>14h 40m</strong>This week</div>
+<p class="blue">Design <b>50%</b></p><p class="violet">Code <b>30%</b></p><p class="green">Planning <b>20%</b></p></section>
+</div>
+</div></div>
+</section>
+<section id="features" class="shell section">
+<p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-studio"/></svg> The philosophy</p>
+<h2>A quiet room on a loud internet.</h2>
+<div class="pillars">
+<article><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><h3>Three tasks, not thirty.</h3><p>Forty open tabs can wait. Choose three things that matter today. Each session counts toward one of them, so you can see where your time went.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-studio"/></svg><h3>Sound that breathes.</h3><p>Put rain by the window and let a warm chord drift in. Cadence synthesizes rain and generative lo-fi on your machine, with 3D spatial audio and no looping MP3s.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><h3>Zero cloud. Zero tracking.</h3><p>Keep your history on your device in IndexedDB. Start a session from the system tray or with a global shortcut, even at 35,000 feet with Wi-Fi off.</p></article>
+</div>
+</section>
+<section id="install" class="shell section">
+<p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Install Cadence</p>
+<h2>Take your focus offline.</h2>
+<div class="downloads">
+<article id="windows"><h3><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Windows</h3><p>Install on this PC or take the portable app with you.</p>
+<a href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-Setup.exe" data-build="win">Windows installer <span>.exe <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span></a>
+<a href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-Portable.exe" data-build="portable">Portable app <span>.exe <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span></a></article>
+<article id="macos"><h3><svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg> macOS</h3><p>Find your chip in the Apple menu → About This Mac.</p>
+<a href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-arm64.dmg" data-build="arm">Apple Silicon <span>.dmg <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span></a>
+<a href="https://github.com/Sushil2k4/Cadence/releases/latest/download/Cadence-x64.dmg" data-build="intel">Intel <span>.dmg <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span></a></article>
+</div>
+<div id="guide">
+<div class="row"><h3>Installation guide</h3><div class="modes" role="group" aria-label="Installation platform"><button data-os="win" aria-pressed="true">Windows</button><button data-os="mac" aria-pressed="false">macOS</button></div></div>
+<div id="guide-win">
+<ol><li>Download <b>Cadence-Setup.exe</b> from the GitHub release.</li><li>Open the installer. For the portable edition, open <b>Cadence-Portable.exe</b> directly.</li><li>Launch Cadence, choose three priorities and start your first session.</li></ol>
+<aside><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> <p><b>Unsigned Windows build.</b> SmartScreen may flag an unfamiliar publisher. Only if you trust the file and confirmed its source, choose <b>More info → Run anyway</b> if available. If Windows reports a specific threat, stop. <a href="https://github.com/Sushil2k4/Cadence/releases">Check the release <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></aside>
+</div>
+<div id="guide-mac" hidden>
+<ol><li>Download the <b>.dmg</b> for your Mac’s chip.</li><li>Open the disk image and drag Cadence into <b>Applications</b>.</li><li>Eject the disk image, then open Cadence from Applications.</li></ol>
+<aside><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> <p><b>Unsigned macOS build.</b> If you’ve verified the source and trust the app, try <b>Right-click → Open</b>. On recent macOS versions, after the first launch attempt use <b>System Settings → Privacy &amp; Security → Open Anyway</b> if available. Stop if macOS reports malware or damage. <a href="https://support.apple.com/en-us/102445">Apple’s guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></aside>
+</div>
+</div>
+</section>
+</main>
+<footer class="shell"><div><svg viewBox="0 0 36 32" class="mark" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" aria-hidden="true"><path d="M3 18l2-6m4 12 5-17m0 21 8-24m0 21 5-17m4 12 2-6"/></svg> Built for quiet hours.</div><div><a href="https://github.com/Sushil2k4/Cadence">GitHub</a><a href="https://github.com/Sushil2k4/Cadence/releases">Releases</a><a href="https://opensource.org/license/mit">MIT License</a></div></footer>
+<script>
+'use strict';
+(()=>{
+  const $=s=>document.querySelector(s);
+  const all=s=>[...document.querySelectorAll(s)];
+  const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
+  const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  function menu(open) {
+    $('#links').classList.toggle('open',open);
+    $('.menu').setAttribute('aria-expanded',String(open));
+  }
+  $('.menu').onclick=()=>menu(!$('#links').classList.contains('open'));
+  document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false);});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&$('#links').classList.contains('open')){menu(false);$('.menu').focus();}
+  });
+  const primary=$('#primary');
+  const files=Object.fromEntries(all('[data-file]').map(a=>[a.dataset.file,a]));
+  function guide(os) {
+    all('[data-os]').forEach(b=>pressed(b,b.dataset.os===os));
+    $('#guide-win').hidden=os!=='win';
+    $('#guide-mac').hidden=os!=='mac';
+  }
+  all('[data-os]').forEach(b=>b.onclick=()=>guide(b.dataset.os));
+  function recommend(build) {
+    const platform=build==='win'?'Windows':'macOS';
+    const chip=build==='arm'?' · Apple Silicon':build==='intel'?' · Intel':'';
+    primary.href=files[build].href;
+    primary.innerHTML=icon(build==='win'?'windows':'apple')+'Download for '+platform+chip;
+    files[build].remove();
+    if(build!=='win') files.portable.textContent='Windows portable';
+    $('[data-build="'+build+'"]').classList.add('recommended');
+  }
+  async function detect() {
+    const hints=navigator.userAgentData;
+    const ua=navigator.userAgent;
+    const platform=hints?.platform||navigator.platform||'';
+    if(/Windows|^Win/i.test(platform)||/Windows NT/i.test(ua)) return recommend('win');
+    if(/iPhone|iPad|iPod|Android/i.test(ua)||navigator.maxTouchPoints>1)return;
+    if(!/Mac/i.test(platform+' '+ua))return;
+    guide('mac');
+    let arch='';
+    try { arch=(await hints?.getHighEntropyValues(['architecture']))?.architecture||''; } catch {}
+    if(/arm/i.test(arch)||/arm64|aarch64/i.test(ua)) return recommend('arm');
+    if(/x86|x64/i.test(arch)) return recommend('intel');
+    // Safari can report an Intel UA on Apple Silicon. Don't guess the chip.
+    primary.href='#macos';
+    primary.innerHTML=icon('apple')+'Choose your Mac download';
+  }
+  detect();
+
+  // A pair of luminous, thread-like waves. Only repaint on viewport changes.
+  const sky=$('#sky');
+  function drawSky() {
+    const width=sky.clientWidth,height=sky.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    const g=sky.getContext('2d');
+    sky.width=Math.round(width*dpr);sky.height=Math.round(height*dpr);g.scale(dpr,dpr);
+    let seed=7331;
+    const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+    const y=primary.getBoundingClientRect().top-sky.getBoundingClientRect().top+14;
+    const mobile=width<760;
+    function glow(x,y,w,h,c) {
+      g.save();g.translate(x,y);g.scale(w,h);
+      const grad=g.createRadialGradient(0,0,0,0,0,1);grad.addColorStop(0,c);grad.addColorStop(1,'transparent');
+      g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore();
+    }
+    glow(width*.41,height*.94,width*.51,300,'#2f4d9740');
+    for(let i=0;i<width*.29;i++){
+      const x=rand()*width,v=rand()*height*.93;
+      if(x>width*.26&&x<width*.74)continue;
+      g.fillStyle='rgba(163,188,255,'+(rand()*.4+.06)+')';
+      g.beginPath();g.arc(x,v,rand()*.82+.25,0,2*Math.PI);g.fill();
+    }
+    for(const right of [false,true]){
+      g.save();
+      if(right){g.translate(width,0);g.scale(-1,1);}
+      const origin=y+(mobile?18:0),w=width*(mobile ? .38 : .43),h=mobile?85:Math.min(width*.145,222);
+      g.translate(0,origin);g.scale(w,h);
+      const core=right?'#7053ea':'#306eff';
+      glow(.14,-.04,.71,1.29,core+'59');
+      glow(.29,.39,.63,.67,core+'37');
+      const colors=right?['#9b71ff','#a99dff','#6484ff']:['#7198ff','#6eb6ff','#5675ff'];
+      g.globalCompositeOperation='lighter';
+      function path(t,layer) {
+        const a=right ? .45 : .53,b=right ? .16 : .29;
+        const end=.36+t*.47-layer*.23;
+        const bend=.65-t*.94+layer*.4;
+        g.beginPath();
+        g.moveTo(-.09,-.86+t*1.4+layer*.41);
+        g.bezierCurveTo(b,-1.53+t*1.3+layer*.96,a-.23,end+bend,a,end);
+        g.bezierCurveTo(a+.23,end-bend,.88,.17+t*.57+layer*.25,1.09,.59);
+      }
+      for(let j=0;j<3;j++){
+        const grad=g.createLinearGradient(0,0,1,0);
+        grad.addColorStop(0,colors[j]);grad.addColorStop(.26,colors[j]);grad.addColorStop(.52,colors[j]+'96');grad.addColorStop(.83,colors[j]+'0a');grad.addColorStop(1,colors[j]+'00');
+        g.strokeStyle=grad;
+        for(let i=0;i<76;i++){
+          const t=i/75;
+          g.lineWidth=(.36+rand()*.3)/h;
+          g.globalAlpha=(mobile ? .38 : 1)*(.033+.29*(1-t)**4+.058*rand())*(j===0?1:.68);
+          path(t,j*.6);g.stroke();
+        }
+      }
+      g.restore();
+    }
+  }
+  if(window.ResizeObserver)new ResizeObserver(drawSky).observe(sky);
+  else window.addEventListener('resize',drawSky);
+  drawSky();
+
+  // Audio is created only in response to an explicit preview action.
+  const initial={rain:{level:.7,pan:-.32},brown:{level:.62,pan:0},drone:{level:.65,pan:.32}};
+  const names={rain:'Rain',brown:'Brown Noise',drone:'Warm Drone'};
+  const voices=new Map(),requested=new Set();
+  let context,master,analyser,masterLevel=.45;
+  const target=(param,value,tau=.04)=>param.setTargetAtTime(value,context.currentTime,tau);
+  function nodeGain(dest,amount) {
+    const node=context.createGain();node.gain.value=amount;node.connect(dest);return node;
+  }
+  function initAudio(){
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    context=new Audio();
+    const limiter=context.createDynamicsCompressor();
+    limiter.threshold.value=-12;limiter.ratio.value=10;limiter.attack.value=.003;
+    analyser=context.createAnalyser();analyser.fftSize=512;
+    master=nodeGain(analyser,masterLevel);
+    limiter.connect(master);analyser.connect(context.destination);
+    return limiter;
+  }
+  let bus;
+  function createVoice(id){
+    const pan=context.createStereoPanner();pan.pan.value=initial[id].pan;pan.connect(bus);
+    const gain=nodeGain(pan,0),sources=new Set();
+    function start(src,dest) {
+      src.connect(dest);sources.add(src);
+      src.onended=()=>{src.disconnect();sources.delete(src);if(!sources.size){gain.disconnect();pan.disconnect();}};
+      src.start();
+    }
+    function osc(hz,out,level,type='sine'){
+      const o=context.createOscillator();o.type=type;o.frequency.value=hz;start(o,nodeGain(out,level));
+    }
+    function filter(type,hz,dest=gain){
+      const b=context.createBiquadFilter();b.type=type;b.frequency.value=hz;b.Q.value=-3;b.connect(dest);return b;
+    }
+    if(id==='drone'){
+      const f=filter('lowpass',445);
+      for(const [hz,level] of [[110,.16],[110.18,.105],[165,.073],[164.78,.046],[220,.05],[220.25,.045]]) osc(hz,f,level,'triangle');
+      osc(.071,f.frequency,154);
+    }else{
+      const rain=id==='rain',rate=context.sampleRate;
+      const buffer=context.createBuffer(1,rate*13,rate),a=buffer.getChannelData(0);
+      let x=0,y=0,z=0,drop=0;
+      for(let i=0;i<a.length;i++){
+        const n=Math.random()*2-1;
+        if(rain) {
+          x=.99765*x+.099046*n;y=.963*y+.2965164*n;z=.57*z+1.0526913*n;
+          if(Math.random()<18/rate)drop=.07+Math.random()*.16;
+          drop*=.9985;
+          a[i]=.19*(x+y+z+.185*n)+drop*n;
+        } else a[i]=x=.997*x+.045*n;
+      }
+      const overlap=Math.floor(rate*.08);
+      for(let i=0;i<overlap;i++){
+        const j=a.length-overlap+i,q=i/overlap;
+        a[j]=a[j]*(1-q)+a[i]*q;
+      }
+      const src=context.createBufferSource();src.buffer=buffer;src.loop=true;src.loopStart=overlap/rate;
+      const bed=nodeGain(filter('lowpass',rain?3800:680),rain ? .98 : 1.15);
+      if(rain){osc(.112,bed.gain,.15);osc(.043,bed.gain,.13);}
+      start(src,filter('highpass',rain?340:24,bed));
+    }
+    target(gain.gain,initial[id].level,.15);
+    return {gain,pan,stop(){
+      target(gain.gain,0,.045);
+      for(const src of sources)src.stop(context.currentTime+.4);
+    }};
+  }
+  function syncButtons(id){
+    all('[data-sound="'+id+'"]').forEach(b=>pressed(b,requested.has(id)));
+    $('[data-track="'+id+'"]').classList.toggle('active',requested.has(id));
+    signal();
+  }
+  async function toggle(id){
+    $('#notice').textContent='';
+    if(requested.delete(id)){
+      voices.get(id)?.stop();voices.delete(id);syncButtons(id);return;
+    }
+    requested.add(id);
+    try{
+      if(!bus)bus=initAudio();
+      if(context.state!=='running')await context.resume();
+      if(requested.has(id)&&!voices.has(id))voices.set(id,createVoice(id));
+    }catch{
+      requested.delete(id);
+      $('#notice').textContent='Audio unavailable. Check your browser’s sound permissions.';
+    }
+    syncButtons(id);
+  }
+  for(const [id,state] of Object.entries(initial)){
+    const row=document.createElement('div');row.className='channel';
+    row.innerHTML='<button data-sound="'+id+'" aria-pressed="false">'+icon(id)+names[id]+'</button>';
+    const mark=$('[data-track="'+id+'"]');
+    mark.style.top=({rain:30,brown:77,drone:40})[id]+'%';
+    const place=()=>mark.style.left=(50+state.pan*32)+'%';
+    place();
+    for(const prop of ['level','pan']){
+      const label=document.createElement('label');
+      label.innerHTML='<span>'+(prop==='pan'?'Pan':'Gain')+'</span>';
+      const input=document.createElement('input');input.type='range';input.min=prop==='pan'?-100:0;input.max=100;input.value=state[prop]*100;
+      input.setAttribute('aria-label',names[id]+' '+prop);
+      input.oninput=()=>{
+        const v=state[prop]=input.valueAsNumber/100;
+        const voice=voices.get(id);
+        if(voice)target(prop==='level'?voice.gain.gain:voice.pan.pan,v);
+        place();
+      };
+      label.append(input);row.append(label);
+    }
+    $('#mixer').append(row);
+  }
+  all('[data-sound]').forEach(b=>b.onclick=()=>toggle(b.dataset.sound));
+  all('[data-master]').forEach(input=>input.oninput=()=>{
+    masterLevel=input.valueAsNumber/100;
+    if(master)target(master.gain,masterLevel);
+    all('[data-master]').forEach(el=>{el.value=input.value;el.nextElementSibling.value=el.value+'%';});
+  });
+  function paintSlider(el){
+    const min=Number(el.min);
+    el.style.setProperty('--pct',100*(el.valueAsNumber-min)/((Number(el.max)||100)-min)+'%');
+  }
+  all('input[type=range]').forEach(el=>{
+    paintSlider(el);
+    el.addEventListener('input',()=>all('input[type=range]').forEach(paintSlider));
+  });
+  const pen=$('#signal').getContext('2d'),samples=new Uint8Array(256);
+  let frame;
+  function signal(){
+    cancelAnimationFrame(frame);
+    const live=voices.size>0;
+    if(live)analyser.getByteFrequencyData(samples);
+    pen.clearRect(0,0,124,58);
+    pen.lineWidth=4;pen.lineCap='round';pen.strokeStyle=live?'#57e6b6':'#93abff';
+    for(let i=0;i<18;i++){
+      const level=live?samples[Math.round(1.32**i)]/255:0;
+      const h=3+(.45+.55*Math.sin(i*2.33))*(19-1.75*Math.abs(i-8.5));
+      const v=live?Math.min(26,3+level*16+h*(.35+.27*Math.sin(performance.now()/170+i))):h;
+      pen.beginPath();pen.moveTo(i*6.9+3,29-v);pen.lineTo(i*6.9+3,29+v);pen.stroke();
+    }
+    if(live&&!reduce.matches)frame=requestAnimationFrame(signal);
+  }
+  signal();
+  window.addEventListener('pagehide',()=>{for(const id of [...requested])toggle(id);});
+
+  function view(id){
+    all('[data-view]').forEach(b=>{
+      const current=b.dataset.view===id;
+      pressed(b,current);$('#'+b.dataset.view).hidden=!current;
+    });
+  }
+  all('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+  $('#open-studio').onclick=()=>{view('studio');$('#experience').scrollIntoView({block:'start'});};
+  const tasks=all('.tasks button');
+  tasks.forEach(b=>b.onclick=()=>{
+    pressed(b,b.getAttribute('aria-pressed')!=='true');
+    $('#count').textContent=tasks.filter(t=>t.getAttribute('aria-pressed')==='true').length+' / 3';
+  });
+  $('#ticks').innerHTML=Array.from({length:120},(_,i)=>
+    '<path transform="rotate('+i*3+' 160 160)" d="M160 26v'+(i%10===0?9:i%2===0?5:3)+'" stroke="'+(i%10===0?'#879ecb':'#425173')+'"/>').join('');
+  const modes={focus:[1500,'Focus session','#7c9cff'],short:[300,'Short break','#34d399'],long:[900,'Long break','#b99cff'],watch:[0,'Stopwatch','#ffb776']};
+  let mode='focus',anchor=null,elapsed=0,session=1;
+  const pad=n=>String(n).padStart(2,'0');
+  function update(){
+    const [seconds,name,color]=modes[mode],running=anchor!==null;
+    const time=(elapsed+(running?Date.now()-anchor:0))/1000;
+    if(seconds&&time>=seconds){
+      if(mode==='focus')session=session%4+1;
+      reset(mode==='focus'?(session===1?'long':'short'):'focus');return;
+    }
+    const value=seconds?Math.ceil(seconds-time):Math.floor(time);
+    $('#clock').value=pad(Math.floor(value/60))+':'+pad(value%60);
+    const fraction=seconds?1-time/seconds:(time%60)/60;
+    $('#arc').style.strokeDashoffset=1-fraction;
+    $('#knob').setAttribute('transform','rotate('+360*fraction+' 160 160)');
+    const action=running?'Pause':elapsed?'Resume':mode==='focus'?'Start focus':seconds?'Start break':'Start';
+    if($('#start span').textContent!==action)$('#start').innerHTML=icon(running?'pause':'play')+'<span>'+action+'</span>';
+  }
+  function reset(id){
+    mode=id;anchor=null;elapsed=0;
+    all('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===id));
+    $('#focus').style.setProperty('--accent',modes[id][2]);
+    $('#phase').textContent=modes[id][1];
+    $('#cycle').textContent=id==='focus'?'Session '+session+' of 4':id==='watch'?'Free focus':'Recovery time';
+    $('#dots').hidden=id!=='focus';
+    all('#dots i').forEach((dot,i)=>dot.style.background=i<session?'var(--accent)':'#364158');
+    update();
+  }
+  all('[data-mode]').forEach(b=>b.onclick=()=>reset(b.dataset.mode));
+  $('#start').onclick=()=>{
+    if(anchor===null)anchor=Date.now();
+    else {elapsed+=Date.now()-anchor;anchor=null;}
+    update();
+  };
+  $('#reset').onclick=()=>reset(mode);
+  $('#next').onclick=()=>reset(mode==='focus'?'short':'focus');
+  setInterval(()=>{if(anchor!==null)update();},200);
+  [90,145,115,180,155,70,125].forEach((n,i)=>{
+    const bar=document.createElement('div');
+    bar.innerHTML='<i style="height:'+n/2+'%"></i>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i];
+    bar.title=n+' minutes';$('.chart').append(bar);
+  });
+})();
+</script>
+</body>
+</html>
