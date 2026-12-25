@@ -60,7 +60,12 @@ function createWindow() {
   win.webContents.on('did-start-loading',()=>{ready=false;menu();});
   for (const event of ['show','hide','minimize','restore','always-on-top-changed']) win.on(event,menu);
   win.on('close',event=>{
-    if (!quitting && tray) {event.preventDefault();win.hide();}
+    if (!quitting && tray) {
+      event.preventDefault();
+      // Hide keeps the renderer alive, so no browser unload event fires.
+      command('close-to-tray');
+      win.hide();
+    }
   });
   win.on('closed',()=>{win=null;ready=false;menu();});
   win.loadFile(page);
