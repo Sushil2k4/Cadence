@@ -1,0 +1,29 @@
+{
+  "name": "cadence-focus-os",
+  "productName": "Cadence",
+  "version": "1.0.0",
+  "description": "Focus timer and procedural audio workstation",
+  "author": "Sushil2k4",
+  "repository": "https://github.com/Sushil2k4/Cadence",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64 --publish never",
+    "build:mac": "electron-builder --mac --arm64 --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.cadence.focusos",
+    "productName": "Cadence",
+    "files": ["index.html", "main.js", "preload.js"],
+    "win": {"target": ["nsis", "portable"]},
+    "nsis": {"artifactName": "Cadence-Setup.${ext}"},
+    "portable": {"artifactName": "Cadence-Portable.${ext}"},
+    "mac": {"target": ["dmg"], "category": "public.app-category.productivity", "identity": null},
+    "dmg": {"artifactName": "Cadence-${arch}.${ext}"}
+  }
+}
